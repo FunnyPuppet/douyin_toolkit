@@ -1,0 +1,8 @@
+# 运行依赖
+PyQt5>=5.15
+PyQt-Fluent-Widgets>=1.11
+requests>=2.31
+
+# 打包依赖（仅构建 exe 时需要）
+# Pillow                    # 图标格式转换
+# pyinstaller               # 打包为 exe

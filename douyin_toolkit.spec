@@ -1,0 +1,67 @@
+# -*- mode: python ; coding: utf-8 -*-
+
+a = Analysis(
+    ['main.py'],
+    pathex=[],
+    binaries=[
+        ('app/libsign_x64.dll', 'app'),
+        ('ffmpeg/ffmpeg.exe', 'ffmpeg'),
+    ],
+    datas=[
+        ('app/headers.json', 'app'),
+    ],
+    hiddenimports=[
+        'resources.resources_rc',
+        'qfluentwidgets',
+        'app',
+        'app.appdir',
+        'app.db',
+        'app.settings',
+        'app.monitor',
+        'app.recorder',
+        'app.sign',
+        'app.douyin_api',
+        'app.utils.autostart',
+        'app.downloader.dc_req',
+        'app.downloader.base_download',
+        'app.downloader.single_download',
+        'app.downloader.user_download',
+        'app.downloader.keyword_download',
+        'app.ui.main_window',
+        'app.ui.monitor_widget',
+        'app.ui.cookie_widget',
+        'app.ui.danmaku_widget',
+        'app.ui.recording_widget',
+        'app.ui.download_widget',
+        'app.ui.settings_widget',
+    ],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+)
+
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name='douyin_toolkit',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon='resources/icons/favicon.png',
+)

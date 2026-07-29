@@ -1,0 +1,14 @@
+.opencode
+
+__pycache__/
+
+dist/
+
+recordings/
+downloads/
+build/
+ffmpeg/ffmpeg.exe
+douyin_toolkit.db
+settings.json
+
+*.log
